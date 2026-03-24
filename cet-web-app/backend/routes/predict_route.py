@@ -8,13 +8,7 @@ import traceback
 predict_bp = Blueprint('predict', __name__)
 
 # Initialize Predictor
-try:
-    predictor = CollegePredictor()
-    print("✅ College Predictor initialized successfully")
-except Exception as e:
-    print(f"❌ Failed to initialize predictor: {e}")
-    traceback.print_exc()
-    predictor = None
+predictor = None
 
 
 # ==========================================
@@ -37,11 +31,18 @@ def predict_colleges():
     
     Returns colleges sorted by historical cutoff (high to low)
     """
-    if not predictor:
-        return jsonify({
-            'success': False,
-            'error': 'Predictor not initialized'
-        }), 500
+    global predictor
+    if predictor is None:
+        try:
+            predictor = CollegePredictor()
+            print("✅ College Predictor initialized on first request")
+        except Exception as e:
+            print(f"❌ Failed to initialize predictor: {e}")
+            traceback.print_exc()
+            return jsonify({
+                'success': False,
+                'error': 'Model initialization failed: ' + str(e)
+            }), 500
 
     try:
         data = request.get_json()

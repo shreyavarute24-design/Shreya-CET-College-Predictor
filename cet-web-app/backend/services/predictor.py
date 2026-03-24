@@ -62,12 +62,15 @@ class CollegePredictor:
             else:
                 raise FileNotFoundError(f"Model file not found: {model_path}")
 
-            # Load main college dataframe
+            # Load main college dataframe with fallback to CSV
             if os.path.exists(data_path):
                 self.college_data = pd.read_excel(data_path)
-                print(f"✅ College data loaded: {len(self.college_data)} records")
+                print(f"✅ Excel data loaded: {len(self.college_data)} records from {data_path}")
+            elif os.path.exists('data/merged_cutoff_2021_2025.csv'):
+                self.college_data = pd.read_csv('data/merged_cutoff_2021_2025.csv')
+                print(f"✅ Fallback CSV data loaded: {len(self.college_data)} records")
             else:
-                raise FileNotFoundError(f"College data file not found: {data_path}")
+                raise FileNotFoundError(f"No college data found. Expected: {data_path} or data/merged_cutoff_2021_2025.csv")
 
             # Load 2025 cutoff data if available
             if os.path.exists(cutoff_2025_path):
