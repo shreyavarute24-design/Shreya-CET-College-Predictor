@@ -1,0 +1,5 @@
+package com.cetpredictor.cet_predictor_flutter
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

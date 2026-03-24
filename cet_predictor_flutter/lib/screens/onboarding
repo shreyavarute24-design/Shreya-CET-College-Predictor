@@ -1,0 +1,375 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
+import '../config/theme.dart';
+import 'dashboard_screen.dart';
+
+class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  final PageController _pageController = PageController();
+  int _currentPage = 0;
+
+  final _rankController = TextEditingController();
+  final _percentileController = TextEditingController();
+  String _selectedCategory = 'OPEN';
+  String _selectedGender = 'Male';
+  List<String> _selectedBranches = [];
+  List<String> _selectedCities = [];
+
+  final List<String> _genders = ['Male', 'Female'];
+  final List<String> _categories = ['OPEN', 'OBC', 'SC', 'ST', 'EWS'];
+  final List<String> _branches = [
+    'Computer Engineering',
+    'Information Technology',
+    'Electronics & Telecommunication',
+    'Electronics Engineering',
+    'Mechanical Engineering',
+    'Civil Engineering',
+    'Electrical Engineering',
+  ];
+  final List<String> _cities = [
+    'Mumbai',
+    'Pune',
+    'Nashik',
+    'Nagpur',
+    'Aurangabad',
+    'Kolhapur',
+    'Sangli',
+    'Satara',
+  ];
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _rankController.dispose();
+    _percentileController.dispose();
+    super.dispose();
+  }
+
+  void _nextPage() {
+    if (_currentPage < 2) {
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  void _previousPage() {
+    if (_currentPage > 0) {
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  Future<void> _completeOnboarding() async {
+    if (_selectedBranches.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please select at least one branch')),
+      );
+      return;
+    }
+
+    final authProvider = context.read<AuthProvider>();
+    
+    await authProvider.updateProfile({
+      'cetRank': int.tryParse(_rankController.text),
+      'cetPercentile': double.tryParse(_percentileController.text),
+      'category': _selectedCategory,
+      'gender': _selectedGender,
+      'preferredBranches': _selectedBranches,
+      'preferredCities': _selectedCities,
+      'onboardingComplete': true,
+    });
+
+    if (mounted) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Progress Indicator
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: List.generate(3, (index) => Expanded(
+                  child: Container(
+                    height: 4,
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    decoration: BoxDecoration(
+                      color: index <= _currentPage
+                          ? AppTheme.primaryBlue
+                          : Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                )),
+              ),
+            ),
+
+            // Pages
+            Expanded(
+              child: PageView(
+                controller: _pageController,
+                onPageChanged: (page) {
+                  setState(() {
+                    _currentPage = page;
+                  });
+                },
+                children: [
+                  _buildWelcomePage(),
+                  _buildCETDetailsPage(),
+                  _buildPreferencesPage(),
+                ],
+              ),
+            ),
+
+            // Navigation Buttons
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  if (_currentPage > 0)
+                    TextButton(
+                      onPressed: _previousPage,
+                      child: const Text('Back'),
+                    ),
+                  const Spacer(),
+                  ElevatedButton(
+                    onPressed: _currentPage == 2
+                        ? _completeOnboarding
+                        : _nextPage,
+                    child: Text(_currentPage == 2 ? 'Get Started' : 'Next'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWelcomePage() {
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 120,
+            height: 120,
+            decoration: BoxDecoration(
+              gradient: AppTheme.primaryGradient,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: const Icon(
+              Icons.school,
+              size: 60,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 32),
+          const Text(
+            'Welcome to CET Predictor',
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Your smart companion for MHT-CET college admissions. Let\'s set up your profile to get personalized college predictions.',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.grey.shade600,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCETDetailsPage() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'CET Details',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Enter your MHT-CET exam details',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.grey.shade600,
+            ),
+          ),
+          const SizedBox(height: 24),
+          TextField(
+            controller: _rankController,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'CET Rank',
+              prefixIcon: Icon(Icons.numbers),
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _percentileController,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: const InputDecoration(
+              labelText: 'Percentile',
+              prefixIcon: Icon(Icons.percent),
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Category',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: _categories.map((cat) => ChoiceChip(
+              label: Text(cat),
+              selected: _selectedCategory == cat,
+              onSelected: (selected) {
+                setState(() {
+                  _selectedCategory = cat;
+                });
+              },
+            )).toList(),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Gender',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: _genders.map((gender) => ChoiceChip(
+              label: Text(gender),
+              selected: _selectedGender == gender,
+              onSelected: (selected) {
+                setState(() {
+                  _selectedGender = gender;
+                });
+              },
+            )).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPreferencesPage() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Preferences',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Select your preferred branches and cities',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.grey.shade600,
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Preferred Branches *',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _branches.map((branch) => FilterChip(
+              label: Text(branch),
+              selected: _selectedBranches.contains(branch),
+              onSelected: (selected) {
+                setState(() {
+                  if (selected) {
+                    _selectedBranches.add(branch);
+                  } else {
+                    _selectedBranches.remove(branch);
+                  }
+                });
+              },
+            )).toList(),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Preferred Cities (Optional)',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _cities.map((city) => FilterChip(
+              label: Text(city),
+              selected: _selectedCities.contains(city),
+              onSelected: (selected) {
+                setState(() {
+                  if (selected) {
+                    _selectedCities.add(city);
+                  } else {
+                    _selectedCities.remove(city);
+                  }
+                });
+              },
+            )).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,52 @@
+name: cet_predictor_flutter
+description: "CET College Predictor - Find the best engineering colleges based on your CET score"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  
+  # Firebase
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  cloud_firestore: ^5.5.1
+  google_sign_in: ^6.2.2
+  
+  # State Management
+  provider: ^6.1.2
+  
+  # Networking
+  http: ^1.2.2
+  
+  # Local Storage
+  shared_preferences: ^2.3.3
+  
+  # UI Components
+  fl_chart: ^0.69.2
+  flutter_spinkit: ^5.2.1
+  shimmer: ^3.0.0
+  
+  # PDF & Export
+  pdf: ^3.11.1
+  path_provider: ^2.1.4
+  share_plus: ^10.1.2
+  
+  # Utils
+  url_launcher: ^6.3.1
+  intl: ^0.19.0
+  collection: ^1.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

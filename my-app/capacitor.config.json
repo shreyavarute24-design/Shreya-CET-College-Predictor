@@ -1,0 +1,25 @@
+{
+  "appId": "cet.collegepredictor",
+  "appName": "CET College Predictor",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 3000,
+      "launchAutoHide": true,
+      "backgroundColor": "#4F46E5",
+      "androidScaleType": "CENTER_CROP"
+    },
+    "App": {},
+    "FirebaseAuthentication": {
+      "providers": ["google.com"]
+    }
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
+

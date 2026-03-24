@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CET College Predictor</string>
+    <string name="title_activity_main">CET College Predictor</string>
+    <string name="package_name">cet.collegepredictor</string>
+    <string name="custom_url_scheme">cet.collegepredictor</string>
+</resources>

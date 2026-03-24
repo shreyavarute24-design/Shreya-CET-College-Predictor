@@ -1,0 +1,72 @@
+# Git ignore for CET-college-predictor
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Dependency directories
+node_modules/
+cet_predictor_flutter/build/
+cet_predictor_flutter/.dart_tool/
+cet_predictor_flutter/.packages
+cet_predictor_flutter/build/
+cet-web-app/node_modules/
+my-app/node_modules/
+
+# Flutter specific
+cet_predictor_flutter/.dart_tool/
+cet_predictor_flutter/.packages
+cet_predictor_flutter/build/
+cet_predictor_flutter/ios/Flutter/.last_build_id
+cet_predictor_flutter/ios/Flutter/Flutter.framework
+cet_predictor_flutter/ios/Flutter/Flutter.podspec
+cet_predictor_flutter/ios/Flutter/Generated.xcconfig
+cet_predictor_flutter/ios/Runner/GeneratedPluginRegistrant.*
+
+# Vite/Capacitor build
+my-app/dist/
+my-app/node_modules/
+.vite/
+
+# Docker
+*.dockerignore
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Archives/Binaries
+*.zip
+*.rar
+*.tar.gz
+*.7z
+CAP*.pdf
+*.xlsx
+*.csv  # Add specific data files if needed, or move to data/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+google-services.json  # Sensitive Firebase config - regenerate per env
+
+# Android
+my-app/android/app/build/
+my-app/android/app/google-services.json
+cet_predictor_flutter/android/app/build/
+cet_predictor_flutter/android/app/google-services.json
+cet_predictor_flutter/android/key.properties
