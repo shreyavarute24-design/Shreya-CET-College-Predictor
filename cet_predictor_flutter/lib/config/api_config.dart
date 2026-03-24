@@ -1,8 +1,8 @@
 class ApiConfig {
   // ─── Backend (Render.com) ──────────────────────────────────────────────────
-  static const String baseUrl     = 'https://cet-college-predictor.onrender.com';
+static const String baseUrl     = 'https://cet-college-predictor.onrender.com';
   static const String apiVersion  = '/api';
-  static const String fullBaseUrl = '$baseUrl$apiVersion';
+    static const String fullBaseUrl = '$baseUrl$apiVersion';
 
   // ─── Groq API (replaces Gemini — free, fast, no quota issues) ─────────────
   static const String groqApiKey  = '***REMOVED***';
