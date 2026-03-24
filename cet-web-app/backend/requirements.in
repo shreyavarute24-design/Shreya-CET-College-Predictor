@@ -1,0 +1,13 @@
+Flask
+Flask-CORS
+numpy
+scikit-learn
+pandas
+xgboost
+openpyxl
+joblib
+gunicorn
+python-dotenv
+flask_jwt_extended
+flask_caching
+google.generativeai
