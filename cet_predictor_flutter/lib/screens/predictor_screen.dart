@@ -191,10 +191,10 @@ class _PredictorScreenState extends State<PredictorScreen>
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: _accent.withOpacity(0.25)),
+            border: Border.all(color: _accent.withValues(alpha: 0.25)),
             boxShadow: [
               BoxShadow(
-                  color: _accent.withOpacity(0.12),
+                  color: _accent.withValues(alpha: 0.12),
                   blurRadius: 24,
                   offset: const Offset(0, 8))
             ],
@@ -208,10 +208,9 @@ class _PredictorScreenState extends State<PredictorScreen>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: _accent.withOpacity(0.15),
+                        color: _accent.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(20),
-                        border:
-                        Border.all(color: _accent.withOpacity(0.3)),
+                        border: Border.all(color: _accent.withValues(alpha: 0.3)),
                       ),
                       child: const Text('Maharashtra CET',
                           style: TextStyle(
@@ -240,10 +239,10 @@ class _PredictorScreenState extends State<PredictorScreen>
             Container(
               width: 58, height: 58,
               decoration: BoxDecoration(
-                color: _accent.withOpacity(0.15),
+                color: _accent.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                    color: _accent.withOpacity(0.25), width: 1.5),
+                    color: _accent.withValues(alpha: 0.25), width: 1.5),
               ),
               child: const Icon(Icons.auto_graph_rounded,
                   color: Colors.white, size: 30),
@@ -322,7 +321,6 @@ class _PredictorScreenState extends State<PredictorScreen>
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Picker trigger button
                 GestureDetector(
                   onTap: () => _showCityPicker(),
                   child: Container(
@@ -333,16 +331,14 @@ class _PredictorScreenState extends State<PredictorScreen>
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                           color: _selectedCities.isNotEmpty
-                              ? _green.withOpacity(0.5)
+                              ? _green.withValues(alpha: 0.5)
                               : _border,
-                          width:
-                          _selectedCities.isNotEmpty ? 1.5 : 1),
+                          width: _selectedCities.isNotEmpty ? 1.5 : 1),
                     ),
                     child: Row(children: [
                       Icon(Icons.location_on_rounded,
                           color: _selectedCities.isNotEmpty
-                              ? _green
-                              : _textMuted,
+                              ? _green : _textMuted,
                           size: 17),
                       const SizedBox(width: 10),
                       Expanded(
@@ -352,8 +348,7 @@ class _PredictorScreenState extends State<PredictorScreen>
                               : _selectedCities.join(', '),
                           style: TextStyle(
                               color: _selectedCities.isEmpty
-                                  ? _textMuted
-                                  : _textPrimary,
+                                  ? _textMuted : _textPrimary,
                               fontSize: 13),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
@@ -362,14 +357,11 @@ class _PredictorScreenState extends State<PredictorScreen>
                       const SizedBox(width: 8),
                       Icon(Icons.keyboard_arrow_down_rounded,
                           color: _selectedCities.isNotEmpty
-                              ? _green
-                              : _textMuted,
+                              ? _green : _textMuted,
                           size: 20),
                     ]),
                   ),
                 ),
-
-                // Selected city chips
                 if (_selectedCities.isNotEmpty) ...[
                   const SizedBox(height: 10),
                   Wrap(
@@ -380,33 +372,26 @@ class _PredictorScreenState extends State<PredictorScreen>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: _green.withOpacity(0.10),
-                          borderRadius:
-                          BorderRadius.circular(20),
+                          color: _green.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                              color: _green.withOpacity(0.35)),
+                              color: _green.withValues(alpha: 0.35)),
                         ),
-                        child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(city,
-                                  style: const TextStyle(
-                                      color: _green,
-                                      fontSize: 12,
-                                      fontWeight:
-                                      FontWeight.w600)),
-                              const SizedBox(width: 5),
-                              GestureDetector(
-                                onTap: () => setState(() =>
-                                    _selectedCities.remove(city)),
-                                child: const Icon(
-                                    Icons.close_rounded,
-                                    color: _green,
-                                    size: 13),
-                              ),
-                            ]),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text(city,
+                              style: const TextStyle(
+                                  color: _green,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600)),
+                          const SizedBox(width: 5),
+                          GestureDetector(
+                            onTap: () => setState(
+                                    () => _selectedCities.remove(city)),
+                            child: const Icon(Icons.close_rounded,
+                                color: _green, size: 13),
+                          ),
+                        ]),
                       )),
-                      // Clear all
                       GestureDetector(
                         onTap: () =>
                             setState(() => _selectedCities.clear()),
@@ -414,15 +399,13 @@ class _PredictorScreenState extends State<PredictorScreen>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: _red.withOpacity(0.07),
-                            borderRadius:
-                            BorderRadius.circular(20),
+                            color: _red.withValues(alpha: 0.07),
+                            borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                                color: _red.withOpacity(0.3)),
+                                color: _red.withValues(alpha: 0.3)),
                           ),
                           child: const Text('Clear all',
-                              style: TextStyle(
-                                  color: _red, fontSize: 12)),
+                              style: TextStyle(color: _red, fontSize: 12)),
                         ),
                       ),
                     ],
@@ -440,12 +423,10 @@ class _PredictorScreenState extends State<PredictorScreen>
           subtitle: _selectedBranches.isEmpty
               ? 'Select one or more'
               : '${_selectedBranches.length} selected',
-          subtitleColor:
-          _selectedBranches.isEmpty ? _textMuted : _purple,
+          subtitleColor: _selectedBranches.isEmpty ? _textMuted : _purple,
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Picker trigger
                 GestureDetector(
                   onTap: () => _showBranchPicker(),
                   child: Container(
@@ -456,17 +437,14 @@ class _PredictorScreenState extends State<PredictorScreen>
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                           color: _selectedBranches.isNotEmpty
-                              ? _purple.withOpacity(0.5)
+                              ? _purple.withValues(alpha: 0.5)
                               : _border,
-                          width: _selectedBranches.isNotEmpty
-                              ? 1.5
-                              : 1),
+                          width: _selectedBranches.isNotEmpty ? 1.5 : 1),
                     ),
                     child: Row(children: [
                       Icon(Icons.schema_rounded,
                           color: _selectedBranches.isNotEmpty
-                              ? _purple
-                              : _textMuted,
+                              ? _purple : _textMuted,
                           size: 17),
                       const SizedBox(width: 10),
                       Expanded(
@@ -476,8 +454,7 @@ class _PredictorScreenState extends State<PredictorScreen>
                               : _selectedBranches.join(', '),
                           style: TextStyle(
                               color: _selectedBranches.isEmpty
-                                  ? _textMuted
-                                  : _textPrimary,
+                                  ? _textMuted : _textPrimary,
                               fontSize: 13),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
@@ -486,14 +463,11 @@ class _PredictorScreenState extends State<PredictorScreen>
                       const SizedBox(width: 8),
                       Icon(Icons.keyboard_arrow_down_rounded,
                           color: _selectedBranches.isNotEmpty
-                              ? _purple
-                              : _textMuted,
+                              ? _purple : _textMuted,
                           size: 20),
                     ]),
                   ),
                 ),
-
-                // Selected branch chips
                 if (_selectedBranches.isNotEmpty) ...[
                   const SizedBox(height: 10),
                   Wrap(
@@ -504,49 +478,40 @@ class _PredictorScreenState extends State<PredictorScreen>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: _purple.withOpacity(0.10),
-                          borderRadius:
-                          BorderRadius.circular(20),
+                          color: _purple.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                              color:
-                              _purple.withOpacity(0.35)),
+                              color: _purple.withValues(alpha: 0.35)),
                         ),
-                        child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(b,
-                                  style: const TextStyle(
-                                      color: _purple,
-                                      fontSize: 12,
-                                      fontWeight:
-                                      FontWeight.w600)),
-                              const SizedBox(width: 5),
-                              GestureDetector(
-                                onTap: () => setState(() =>
-                                    _selectedBranches.remove(b)),
-                                child: const Icon(
-                                    Icons.close_rounded,
-                                    color: _purple,
-                                    size: 13),
-                              ),
-                            ]),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text(b,
+                              style: const TextStyle(
+                                  color: _purple,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600)),
+                          const SizedBox(width: 5),
+                          GestureDetector(
+                            onTap: () => setState(
+                                    () => _selectedBranches.remove(b)),
+                            child: const Icon(Icons.close_rounded,
+                                color: _purple, size: 13),
+                          ),
+                        ]),
                       )),
                       GestureDetector(
-                        onTap: () => setState(
-                                () => _selectedBranches.clear()),
+                        onTap: () =>
+                            setState(() => _selectedBranches.clear()),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: _red.withOpacity(0.07),
-                            borderRadius:
-                            BorderRadius.circular(20),
+                            color: _red.withValues(alpha: 0.07),
+                            borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                                color: _red.withOpacity(0.3)),
+                                color: _red.withValues(alpha: 0.3)),
                           ),
                           child: const Text('Clear all',
-                              style: TextStyle(
-                                  color: _red, fontSize: 12)),
+                              style: TextStyle(color: _red, fontSize: 12)),
                         ),
                       ),
                     ],
@@ -558,7 +523,7 @@ class _PredictorScreenState extends State<PredictorScreen>
 
         // ── Predict button ────────────────────────────────────────────────
         Consumer<AppProvider>(
-          builder: (_, app, __) => _PrimaryButton(
+          builder: (_, app, _w) => _PrimaryButton(
             label: 'Predict Colleges',
             icon: Icons.auto_graph_rounded,
             isLoading: app.isPredicting,
@@ -616,7 +581,7 @@ class _PredictorScreenState extends State<PredictorScreen>
   // ─────────────────────────────────────────────────────────────────────────
 
   Widget _buildResults() {
-    return Consumer<AppProvider>(builder: (_, app, __) {
+    return Consumer<AppProvider>(builder: (_, app, _w) {
       if (app.error != null) {
         return Center(
           child: Padding(
@@ -627,7 +592,7 @@ class _PredictorScreenState extends State<PredictorScreen>
                   Container(
                     width: 72, height: 72,
                     decoration: BoxDecoration(
-                        color: _red.withOpacity(0.1),
+                        color: _red.withValues(alpha: 0.1),
                         shape: BoxShape.circle),
                     child: const Icon(Icons.error_outline_rounded,
                         color: _red, size: 36),
@@ -689,8 +654,8 @@ class _PredictorScreenState extends State<PredictorScreen>
                     const SizedBox(height: 3),
                     Text(
                       _selectedCities.isEmpty
-                          ? 'All Maharashtra · ${_selectedCategory}'
-                          : '${_selectedCities.join(", ")} · ${_selectedCategory}',
+                          ? 'All Maharashtra · $_selectedCategory'
+                          : '${_selectedCities.join(", ")} · $_selectedCategory',
                       style: const TextStyle(
                           color: Color(0xAABBCCFF), fontSize: 11),
                       overflow: TextOverflow.ellipsis,
@@ -728,9 +693,9 @@ class _PredictorScreenState extends State<PredictorScreen>
   Widget _resultBadge(int count, String label, Color color) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.withOpacity(0.3))),
+        border: Border.all(color: color.withValues(alpha: 0.3))),
     child: Column(children: [
       Text('$count',
           style: TextStyle(
@@ -739,12 +704,11 @@ class _PredictorScreenState extends State<PredictorScreen>
               fontWeight: FontWeight.w800)),
       Text(label,
           style: TextStyle(
-              color: color.withOpacity(0.8), fontSize: 9)),
+              color: color.withValues(alpha: 0.8), fontSize: 9)),
     ]),
   );
 
-  Widget _resultGroup(
-      String title, List<College> colleges, Color color) {
+  Widget _resultGroup(String title, List<College> colleges, Color color) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -763,10 +727,9 @@ class _PredictorScreenState extends State<PredictorScreen>
                   fontWeight: FontWeight.w700)),
           const SizedBox(width: 8),
           Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-                color: color.withOpacity(0.12),
+                color: color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(8)),
             child: Text('${colleges.length}',
                 style: TextStyle(
@@ -782,7 +745,7 @@ class _PredictorScreenState extends State<PredictorScreen>
   }
 
   Widget _collegeCard(College college) {
-    return Consumer<AppProvider>(builder: (_, app, __) {
+    return Consumer<AppProvider>(builder: (_, app, _w) {
       final inForm = app.isInOptionForm(college.branchCode ?? '');
       final cutoff = college.historicalCutoff;
 
@@ -795,7 +758,7 @@ class _PredictorScreenState extends State<PredictorScreen>
           border: Border.all(color: _border),
           boxShadow: [
             BoxShadow(
-                color: Colors.black.withOpacity(0.12),
+                color: Colors.black.withValues(alpha: 0.12),
                 blurRadius: 8,
                 offset: const Offset(0, 3))
           ],
@@ -810,14 +773,12 @@ class _PredictorScreenState extends State<PredictorScreen>
                   decoration: BoxDecoration(
                       color: _accentSoft,
                       borderRadius: BorderRadius.circular(11),
-                      border:
-                      Border.all(color: _accent.withOpacity(0.3))),
+                      border: Border.all(color: _accent.withValues(alpha: 0.3))),
                   child: Center(
                     child: Text(
                       (college.collegeName?.isNotEmpty == true
                           ? college.collegeName![0]
-                          : 'C')
-                          .toUpperCase(),
+                          : 'C').toUpperCase(),
                       style: const TextStyle(
                           color: _accent,
                           fontSize: 16,
@@ -855,43 +816,44 @@ class _PredictorScreenState extends State<PredictorScreen>
                     width: 36, height: 36,
                     decoration: BoxDecoration(
                       color: inForm
-                          ? _green.withOpacity(0.12)
+                          ? _green.withValues(alpha: 0.12)
                           : _accentSoft,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                           color: inForm
-                              ? _green.withOpacity(0.4)
-                              : _accent.withOpacity(0.3)),
+                              ? _green.withValues(alpha: 0.4)
+                              : _accent.withValues(alpha: 0.3)),
                     ),
                     child: Icon(
-                        inForm
-                            ? Icons.check_rounded
-                            : Icons.add_rounded,
+                        inForm ? Icons.check_rounded : Icons.add_rounded,
                         color: inForm ? _green : _accent,
                         size: 18),
                   ),
                 ),
               ]),
               const SizedBox(height: 10),
-              // Info chips
-              Wrap(spacing: 6, runSpacing: 6, children: [
-                if (college.city != null && college.city!.isNotEmpty)
-                  _chip(Icons.location_on_rounded, college.city!,
-                      false),
-                if (college.type != null && college.type!.isNotEmpty)
-                  _chip(Icons.account_balance_rounded, college.type!,
-                      false),
-                if (cutoff != null)
-                  _chip(Icons.percent_rounded,
-                      '${cutoff.toStringAsFixed(1)}%', true),
-              ]),
+
+              // ── INFO CHIPS — FIXED: Flexible text, maxWidth cap, clipBehavior ──
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                clipBehavior: Clip.antiAlias,
+                children: [
+                  if (college.city != null && college.city!.isNotEmpty)
+                    _chip(Icons.location_on_rounded, college.city!, false),
+                  if (college.type != null && college.type!.isNotEmpty)
+                    _chip(Icons.account_balance_rounded, college.type!, false),
+                  if (cutoff != null)
+                    _chip(Icons.percent_rounded,
+                        '${cutoff.toStringAsFixed(1)}%', true),
+                ],
+              ),
             ]),
       );
     });
   }
 
-  void _toggleOptionForm(
-      AppProvider app, College college, bool inForm) {
+  void _toggleOptionForm(AppProvider app, College college, bool inForm) {
     ScaffoldMessenger.of(context).clearSnackBars();
     if (inForm) {
       app.removeFromOptionForm(college.branchCode ?? '');
@@ -931,37 +893,38 @@ class _PredictorScreenState extends State<PredictorScreen>
     }
   }
 
-  Widget _chip(IconData icon, String text, bool highlight) =>
-      Container(
-        padding:
-        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: highlight ? _accentSoft : _bg,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-              color:
-              highlight ? _accent.withOpacity(0.3) : _border),
+  // ── FIXED _chip — Flexible text + maxWidth cap = no overflow ever ──────────
+  Widget _chip(IconData icon, String text, bool highlight) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    constraints: const BoxConstraints(maxWidth: 160),
+    decoration: BoxDecoration(
+      color: highlight ? _accentSoft : _bg,
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(
+          color: highlight ? _accent.withValues(alpha: 0.3) : _border),
+    ),
+    child: Row(mainAxisSize: MainAxisSize.min, children: [
+      Icon(icon, size: 11, color: highlight ? _accent : _textMuted),
+      const SizedBox(width: 4),
+      Flexible(
+        child: Text(
+          text,
+          style: TextStyle(
+              fontSize: 11,
+              color: highlight ? _accent : _textMuted,
+              fontWeight:
+              highlight ? FontWeight.w700 : FontWeight.normal),
+          overflow: TextOverflow.ellipsis,
+          maxLines: 1,
         ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon,
-              size: 11,
-              color: highlight ? _accent : _textMuted),
-          const SizedBox(width: 4),
-          Text(text,
-              style: TextStyle(
-                  fontSize: 11,
-                  color: highlight ? _accent : _textMuted,
-                  fontWeight: highlight
-                      ? FontWeight.w700
-                      : FontWeight.normal)),
-        ]),
-      );
+      ),
+    ]),
+  );
 
   // ─────────────────────────────────────────────────────────────────────────
   // SHARED HELPERS
   // ─────────────────────────────────────────────────────────────────────────
 
-  /// Consistent section card matching the profile screen style
   Widget _section({
     required IconData icon,
     required Color iconColor,
@@ -971,14 +934,13 @@ class _PredictorScreenState extends State<PredictorScreen>
     required Widget child,
   }) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      // Section header
       Row(children: [
         Container(
           width: 32, height: 32,
           decoration: BoxDecoration(
-            color: iconColor.withOpacity(0.12),
+            color: iconColor.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(9),
-            border: Border.all(color: iconColor.withOpacity(0.25)),
+            border: Border.all(color: iconColor.withValues(alpha: 0.25)),
           ),
           child: Icon(icon, color: iconColor, size: 16),
         ),
@@ -991,10 +953,9 @@ class _PredictorScreenState extends State<PredictorScreen>
         if (subtitle != null) ...[
           const SizedBox(width: 8),
           Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: subtitleColor.withOpacity(0.12),
+              color: subtitleColor.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(subtitle,
@@ -1006,7 +967,6 @@ class _PredictorScreenState extends State<PredictorScreen>
         ],
       ]),
       const SizedBox(height: 10),
-      // Card
       Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
@@ -1016,7 +976,7 @@ class _PredictorScreenState extends State<PredictorScreen>
           border: Border.all(color: _border),
           boxShadow: [
             BoxShadow(
-                color: Colors.black.withOpacity(0.12),
+                color: Colors.black.withValues(alpha: 0.12),
                 blurRadius: 10,
                 offset: const Offset(0, 3))
           ],
@@ -1045,8 +1005,7 @@ class _PredictorScreenState extends State<PredictorScreen>
           style: const TextStyle(color: _textPrimary, fontSize: 14),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle:
-            const TextStyle(color: _textMuted, fontSize: 13),
+            hintStyle: const TextStyle(color: _textMuted, fontSize: 13),
             filled: true,
             fillColor: _surfaceHigh,
             contentPadding: const EdgeInsets.symmetric(
@@ -1056,8 +1015,7 @@ class _PredictorScreenState extends State<PredictorScreen>
                 borderSide: const BorderSide(color: _border)),
             focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide:
-                const BorderSide(color: _accent, width: 1.5)),
+                borderSide: const BorderSide(color: _accent, width: 1.5)),
           ),
         ),
       ]);
@@ -1072,7 +1030,7 @@ class _PredictorScreenState extends State<PredictorScreen>
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: sel ? color.withOpacity(0.12) : _surfaceHigh,
+          color: sel ? color.withValues(alpha: 0.12) : _surfaceHigh,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
               color: sel ? color : _border, width: sel ? 1.5 : 1),
@@ -1084,8 +1042,7 @@ class _PredictorScreenState extends State<PredictorScreen>
               style: TextStyle(
                   color: sel ? color : _textMuted,
                   fontSize: 12,
-                  fontWeight:
-                  sel ? FontWeight.w700 : FontWeight.w400)),
+                  fontWeight: sel ? FontWeight.w700 : FontWeight.w400)),
         ]),
       ),
     );
@@ -1101,12 +1058,9 @@ class _PredictorScreenState extends State<PredictorScreen>
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding:
-          const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: selected
-                ? activeColor.withOpacity(0.12)
-                : _surfaceHigh,
+            color: selected ? activeColor.withValues(alpha: 0.12) : _surfaceHigh,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
                 color: selected ? activeColor : _border,
@@ -1116,9 +1070,7 @@ class _PredictorScreenState extends State<PredictorScreen>
               style: TextStyle(
                   color: selected ? activeColor : _textMuted,
                   fontSize: 12,
-                  fontWeight: selected
-                      ? FontWeight.w700
-                      : FontWeight.w400)),
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400)),
         ),
       );
 }
@@ -1177,8 +1129,7 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
     final filtered = _query.isEmpty
         ? widget.items
         : widget.items
-        .where((i) =>
-        i.toLowerCase().contains(_query.toLowerCase()))
+        .where((i) => i.toLowerCase().contains(_query.toLowerCase()))
         .toList();
 
     return Container(
@@ -1186,38 +1137,33 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
           maxHeight: MediaQuery.of(context).size.height * 0.82),
       decoration: BoxDecoration(
         color: _surface,
-        borderRadius:
-        const BorderRadius.vertical(top: Radius.circular(22)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
         border: Border(
             top: BorderSide(color: _border),
             left: BorderSide(color: _border),
             right: BorderSide(color: _border)),
       ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        // Drag handle
         const SizedBox(height: 10),
         Container(
           width: 38, height: 4,
           decoration: BoxDecoration(
-              color: _mut.withOpacity(0.3),
+              color: _mut.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(2)),
         ),
         const SizedBox(height: 14),
-
-        // Header
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(children: [
             Container(
               width: 34, height: 34,
               decoration: BoxDecoration(
-                color: widget.activeColor.withOpacity(0.12),
+                color: widget.activeColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                    color: widget.activeColor.withOpacity(0.25)),
+                    color: widget.activeColor.withValues(alpha: 0.25)),
               ),
-              child: Icon(widget.icon,
-                  color: widget.activeColor, size: 17),
+              child: Icon(widget.icon, color: widget.activeColor, size: 17),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -1234,21 +1180,17 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: _red.withOpacity(0.08),
+                    color: _red.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                        color: _red.withOpacity(0.3)),
+                    border: Border.all(color: _red.withValues(alpha: 0.3)),
                   ),
                   child: const Text('Clear',
-                      style:
-                      TextStyle(color: _red, fontSize: 12)),
+                      style: TextStyle(color: _red, fontSize: 12)),
                 ),
               ),
           ]),
         ),
         const SizedBox(height: 12),
-
-        // Search
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: TextField(
@@ -1257,19 +1199,17 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
             onChanged: (v) => setState(() => _query = v),
             decoration: InputDecoration(
               hintText: 'Search…',
-              hintStyle:
-              const TextStyle(color: _mut, fontSize: 13),
+              hintStyle: const TextStyle(color: _mut, fontSize: 13),
               prefixIcon: const Icon(Icons.search_rounded,
                   color: _mut, size: 18),
               suffixIcon: _query.isNotEmpty
                   ? IconButton(
                 icon: const Icon(Icons.close_rounded,
                     color: _mut, size: 16),
-                onPressed: () =>
-                    setState(() {
-                      _searchCtrl.clear();
-                      _query = '';
-                    }),
+                onPressed: () => setState(() {
+                  _searchCtrl.clear();
+                  _query = '';
+                }),
               )
                   : null,
               filled: true,
@@ -1288,13 +1228,10 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
         ),
         const SizedBox(height: 8),
         const Divider(height: 1, color: _border),
-
-        // Selected count bar
         if (_selected.isNotEmpty)
           Container(
-            padding: const EdgeInsets.symmetric(
-                horizontal: 18, vertical: 8),
-            color: widget.activeColor.withOpacity(0.06),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+            color: widget.activeColor.withValues(alpha: 0.06),
             child: Row(children: [
               Icon(Icons.check_circle_rounded,
                   color: widget.activeColor, size: 14),
@@ -1306,15 +1243,13 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                       fontWeight: FontWeight.w600)),
             ]),
           ),
-
-        // List
         Flexible(
           child: ListView.builder(
             padding: const EdgeInsets.only(bottom: 8),
             shrinkWrap: true,
             itemCount: filtered.length,
             itemBuilder: (_, i) {
-              final item     = filtered[i];
+              final item       = filtered[i];
               final isSelected = _selected.contains(item);
               return InkWell(
                 onTap: () => setState(() => isSelected
@@ -1322,16 +1257,14 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                     : _selected.add(item)),
                 child: Container(
                   color: isSelected
-                      ? widget.activeColor.withOpacity(0.07)
+                      ? widget.activeColor.withValues(alpha: 0.07)
                       : Colors.transparent,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 18, vertical: 14),
                   child: Row(children: [
                     Icon(widget.icon,
                         size: 17,
-                        color: isSelected
-                            ? widget.activeColor
-                            : _mut),
+                        color: isSelected ? widget.activeColor : _mut),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Text(item,
@@ -1351,8 +1284,6 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
             },
           ),
         ),
-
-        // Done button
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 16),
@@ -1364,16 +1295,14 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
               child: Container(
                 height: 50,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [
-                        widget.activeColor,
-                        widget.activeColor.withOpacity(0.7)
-                      ]),
+                  gradient: LinearGradient(colors: [
+                    widget.activeColor,
+                    widget.activeColor.withValues(alpha: 0.7)
+                  ]),
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(
-                        color:
-                        widget.activeColor.withOpacity(0.35),
+                        color: widget.activeColor.withValues(alpha: 0.35),
                         blurRadius: 14,
                         offset: const Offset(0, 5))
                   ],
@@ -1443,19 +1372,19 @@ class _PrimaryButtonState extends State<_PrimaryButton> {
             gradient: LinearGradient(
                 colors: widget.isLoading
                     ? [
-                  _PrimaryButton._accent.withOpacity(0.5),
-                  _PrimaryButton._purple.withOpacity(0.5)
+                  _PrimaryButton._accent.withValues(alpha: 0.5),
+                  _PrimaryButton._purple.withValues(alpha: 0.5),
                 ]
                     : [
                   _PrimaryButton._accent,
-                  _PrimaryButton._purple
+                  _PrimaryButton._purple,
                 ]),
             borderRadius: BorderRadius.circular(16),
             boxShadow: widget.isLoading
                 ? []
                 : [
               BoxShadow(
-                  color: _PrimaryButton._accent.withOpacity(0.4),
+                  color: _PrimaryButton._accent.withValues(alpha: 0.4),
                   blurRadius: 20,
                   offset: const Offset(0, 8))
             ],
@@ -1463,14 +1392,11 @@ class _PrimaryButtonState extends State<_PrimaryButton> {
           child: Center(
             child: widget.isLoading
                 ? const SizedBox(
-                width: 22,
-                height: 22,
+                width: 22, height: 22,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: Colors.white))
+                    strokeWidth: 2.5, color: Colors.white))
                 : Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(widget.icon,
-                  color: Colors.white, size: 18),
+              Icon(widget.icon, color: Colors.white, size: 18),
               const SizedBox(width: 8),
               Text(widget.label,
                   style: const TextStyle(

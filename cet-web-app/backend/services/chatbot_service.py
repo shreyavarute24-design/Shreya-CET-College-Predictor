@@ -4,7 +4,7 @@ import os
 from typing import List, Dict, Optional
 from datetime import datetime
 
-import google.generativeai as genai
+import google.genai as genai
 from dotenv import load_dotenv
 
 # Load environment variables from .env
