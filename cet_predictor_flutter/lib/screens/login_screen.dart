@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+﻿import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
@@ -24,7 +24,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   late Animation<double>   _fade;
   late Animation<Offset>   _slide;
 
-  // ── colours ──────────────────────────────────────────────────────────────
+  // â”€â”€ colours â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   static const _bg      = Color(0xFF080A10);
   static const _cardBg  = Color(0xFF0F1117);
   static const _border  = Color(0xFF1E2130);
@@ -82,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       backgroundColor: _bg,
       body: Stack(children: [
 
-        // ── animated background rings ──
+        // â”€â”€ animated background rings â”€â”€
         AnimatedBuilder(
           animation: _orbit,
           builder: (_, _w) => CustomPaint(
@@ -91,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
           ),
         ),
 
-        // ── content ──
+        // â”€â”€ content â”€â”€
         SafeArea(
           child: FadeTransition(
             opacity: _fade,
@@ -124,11 +124,11 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     );
   }
 
-  // ── logo ─────────────────────────────────────────────────────────────────
+  // â”€â”€ logo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Widget _logoSection() => Column(children: [
     _LogoMark(orbitAnim: _orbit),
     const SizedBox(height: 20),
-    const Text('CETWise',
+    const Text('CET College Predictor',
         style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800,
             color: _txtHi, letterSpacing: -1.0, height: 1)),
     const SizedBox(height: 8),
@@ -145,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     ),
   ]);
 
-  // ── main card ────────────────────────────────────────────────────────────
+  // â”€â”€ main card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Widget _buildCard() => Container(
     padding: const EdgeInsets.all(28),
     decoration: BoxDecoration(
@@ -197,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
         const SizedBox(height: 8),
         _field(
           ctrl: _passCtrl,
-          hint: '••••••••',
+          hint: 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢',
           icon: Icons.lock_outline_rounded,
           obscure: _hidePass,
           focused: _passFocused,
@@ -290,7 +290,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     ),
   );
 
-  // ── OR divider ────────────────────────────────────────────────────────────
+  // â”€â”€ OR divider â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Widget _orDivider() => Row(children: [
     Expanded(child: Container(height: 1, color: _border)),
     Padding(
@@ -300,7 +300,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     Expanded(child: Container(height: 1, color: _border)),
   ]);
 
-  // ── Google button ─────────────────────────────────────────────────────────
+  // â”€â”€ Google button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Widget _googleBtn() => Consumer<AuthProvider>(
     builder: (_, auth, _w) => _GoogleButton(
       onTap: auth.isLoading ? null : _google,
@@ -308,7 +308,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     ),
   );
 
-  // ── sign up row ───────────────────────────────────────────────────────────
+  // â”€â”€ sign up row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Widget _signUpRow() => Row(mainAxisAlignment: MainAxisAlignment.center, children: [
     const Text("Don't have an account?  ", style: TextStyle(color: _txtMid, fontSize: 13)),
     GestureDetector(
@@ -318,9 +318,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   ]);
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// LOGO MARK — animated orbit rings
-// ══════════════════════════════════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// LOGO MARK â€” animated orbit rings
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 class _LogoMark extends StatelessWidget {
   final Animation<double> orbitAnim;
   const _LogoMark({required this.orbitAnim});
@@ -389,9 +389,9 @@ class _RingPainter extends CustomPainter {
   bool shouldRepaint(_) => true;
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 // BACKGROUND PAINTER
-// ══════════════════════════════════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 class _BgPainter extends CustomPainter {
   final double t;
   _BgPainter(this.t);
@@ -425,9 +425,9 @@ class _BgPainter extends CustomPainter {
   bool shouldRepaint(_BgPainter old) => old.t != t;
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// SIGN IN BUTTON — gradient with press animation
-// ══════════════════════════════════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// SIGN IN BUTTON â€” gradient with press animation
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 class _SignInButton extends StatefulWidget {
   final bool isLoading;
   final VoidCallback? onTap;
@@ -471,9 +471,9 @@ class _SignInButtonState extends State<_SignInButton> {
   }
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// GOOGLE BUTTON — proper SVG-accurate Google logo
-// ══════════════════════════════════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// GOOGLE BUTTON â€” proper SVG-accurate Google logo
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 class _GoogleButton extends StatefulWidget {
   final VoidCallback? onTap;
   final bool isLoading;
@@ -515,7 +515,7 @@ class _GoogleButtonState extends State<_GoogleButton> {
   }
 }
 
-// ── Proper Google 'G' logo drawn with paths ──────────────────────────────────
+// â”€â”€ Proper Google 'G' logo drawn with paths â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 class _GoogleLogo extends StatelessWidget {
   final double size;
   const _GoogleLogo({required this.size});
@@ -529,14 +529,14 @@ class _GoogleLogo extends StatelessWidget {
 class _GoogleLogoPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size s) {
-    // Design grid: 24×24 units
+    // Design grid: 24Ã—24 units
     final sc = s.width / 24.0;
     canvas.scale(sc, sc);
 
     const cx = 12.0;
     const cy = 12.0;
     const outerR = 10.5;
-    const sw = 4.2; // stroke width — thick enough to read at 22px
+    const sw = 4.2; // stroke width â€” thick enough to read at 22px
 
     Paint p(Color c) => Paint()
       ..color = c
@@ -548,17 +548,17 @@ class _GoogleLogoPainter extends CustomPainter {
 
     double deg(double d) => d * math.pi / 180;
 
-    // ── The 4-colour Google G arcs (angles measured clockwise from 3 o'clock) ──
-    // Red   : ~127° → 300° (top-left, left, bottom-left portion)
+    // â”€â”€ The 4-colour Google G arcs (angles measured clockwise from 3 o'clock) â”€â”€
+    // Red   : ~127Â° â†’ 300Â° (top-left, left, bottom-left portion)
     canvas.drawArc(rect, deg(127),  deg(186), false, p(const Color(0xFFEA4335)));
-    // Yellow: ~313° → 360° (bottom-left notch)
+    // Yellow: ~313Â° â†’ 360Â° (bottom-left notch)
     canvas.drawArc(rect, deg(313),  deg(42),  false, p(const Color(0xFFFBBC05)));
-    // Green : ~355° → 86°  (bottom, bottom-right)
+    // Green : ~355Â° â†’ 86Â°  (bottom, bottom-right)
     canvas.drawArc(rect, deg(355),  deg(88),  false, p(const Color(0xFF34A853)));
-    // Blue  : ~83°  → 127° (right, top-right back to red)
+    // Blue  : ~83Â°  â†’ 127Â° (right, top-right back to red)
     canvas.drawArc(rect, deg(83),   deg(44),  false, p(const Color(0xFF4285F4)));
 
-    // ── Horizontal crossbar of the G ──────────────────────────────────────────
+    // â”€â”€ Horizontal crossbar of the G â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Sits at vertical-centre (cy), spanning from ~55% radius to outer edge
     // This is the defining stroke that makes it a "G" not just an "O"
     const barY = cy + 0.3; // very slight offset below true centre
@@ -574,7 +574,7 @@ class _GoogleLogoPainter extends CustomPainter {
         ..strokeCap = StrokeCap.square,
     );
 
-    // ── Small vertical drop at the end of the crossbar ───────────────────────
+    // â”€â”€ Small vertical drop at the end of the crossbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // The real Google G has the bar end drop slightly down
     canvas.drawLine(
       const Offset(barRight, barY),

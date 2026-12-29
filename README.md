@@ -727,3 +727,11 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 *If this helped you, give it a ⭐ on GitHub!*
 
 </div>
+
+---
+
+## Project Maintainer & Contributor
+
+**Shreya Varute**
+
+Working on the CET College Predictor project, including project updates, improvements, and customization.

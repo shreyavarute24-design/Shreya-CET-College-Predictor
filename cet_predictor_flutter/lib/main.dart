@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'config/firebase_config.dart';
@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AppProvider()),
       ],
       child: MaterialApp(
-        title: 'CETWise',
+        title: 'CET College Predictor',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         home: const AuthWrapper(),
@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// ✅ StatefulWidget so we can track login state changes and clear data on logout
+// âœ… StatefulWidget so we can track login state changes and clear data on logout
 class AuthWrapper extends StatefulWidget {
   const AuthWrapper({super.key});
   @override
@@ -59,12 +59,12 @@ class _AuthWrapperState extends State<AuthWrapper> {
     return Consumer<AuthProvider>(
       builder: (context, auth, _) {
 
-        // ── Still initialising Firebase auth state ──
+        // â”€â”€ Still initialising Firebase auth state â”€â”€
         if (!auth.isInitialized) {
           return const _BlankScreen();
         }
 
-        // ✅ FIX LOGOUT DATA LEAK: When user logs OUT, clear all option form
+        // âœ… FIX LOGOUT DATA LEAK: When user logs OUT, clear all option form
         // & predictions so next user sees a completely fresh state
         if (_wasLoggedIn && !auth.isLoggedIn) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -73,18 +73,18 @@ class _AuthWrapperState extends State<AuthWrapper> {
         }
         _wasLoggedIn = auth.isLoggedIn;
 
-        // ── Not logged in → show login ──
+        // â”€â”€ Not logged in â†’ show login â”€â”€
         if (!auth.isLoggedIn) {
           return const LoginScreen();
         }
 
-        // ── Logged in but profile still loading → go to dashboard immediately ──
+        // â”€â”€ Logged in but profile still loading â†’ go to dashboard immediately â”€â”€
         // (profile arrives async and rebuilds via notifyListeners)
         if (auth.userProfile == null) {
           return const DashboardScreen();
         }
 
-        // ── Profile loaded → route by onboarding status ──
+        // â”€â”€ Profile loaded â†’ route by onboarding status â”€â”€
         if (auth.userProfile!.onboardingComplete) {
           return const DashboardScreen();
         } else {
@@ -96,10 +96,10 @@ class _AuthWrapperState extends State<AuthWrapper> {
 }
 
 
-// ─────────────────────────────────────────────────────────────────────────────
-// BLANK SCREEN — shown <200ms while Firebase resolves auth state.
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// BLANK SCREEN â€” shown <200ms while Firebase resolves auth state.
 // No icon, no spinner. User lands directly on Dashboard or Login.
-// ─────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class _BlankScreen extends StatelessWidget {
   const _BlankScreen();
